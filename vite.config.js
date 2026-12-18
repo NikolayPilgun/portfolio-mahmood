@@ -18,7 +18,6 @@ export default defineConfig({
     preprocessorOptions: {
       scss: {
         api: 'modern-compiler',
-        additionalData: `@use "@/scss/utils/variables" as *; @use "@/scss/utils/mixins" as *;`,
       },
     },
   },

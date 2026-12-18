@@ -1,0 +1,42 @@
+@use '../utils/variables' as *;
+@use '../utils/mixins' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: $radius-full;
+  transition: all $transition-fast;
+  text-align: center;
+
+  &--primary {
+    background-color: $color-accent;
+    color: $color-white;
+
+    &:hover {
+      background-color: $color-accent-hover;
+      transform: translateY(-2px);
+    }
+  }
+
+  &--outline {
+    background-color: transparent;
+    border: 1px solid $color-border;
+    color: $color-white;
+
+    &:hover {
+      border-color: $color-accent;
+      color: $color-accent;
+      transform: translateY(-2px);
+    }
+  }
+
+  @include tablet {
+    font-size: 1rem;
+    padding: 0.875rem 2rem;
+  }
+}
