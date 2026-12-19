@@ -1,3 +1,8 @@
 import '../scss/main.scss';
+import { initMobileMenu } from './modules/mobile-menu.js';
+import { initHeaderScroll } from './modules/header-scroll.js';
 
-console.info('app started');
+document.addEventListener('DOMContentLoaded', () => {
+  initMobileMenu();
+  initHeaderScroll();
+});

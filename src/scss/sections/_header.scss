@@ -1,0 +1,151 @@
+@use '../utils/variables' as *;
+@use '../utils/mixins' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: $color-bg-main;
+  padding: 1rem 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color $transition-fast;
+
+  @include tablet {
+    padding: 1.5rem 0;
+  }
+
+  &--scrolled {
+    border-bottom-color: $color-border;
+  }
+
+  &__inner {
+    @include flex-between;
+    gap: 1rem;
+  }
+
+  // Burger — only on mobile
+  &__burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 26px;
+    height: 18px;
+    padding: 0;
+    border-radius: 4px;
+
+    @include desktop {
+      display: none;
+    }
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: 4px;
+    }
+
+    &:focus-visible .header__burger-line {
+      background-color: $color-accent;
+    }
+
+    &-line {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: $color-white;
+      border-radius: 2px;
+      transition:
+        transform $transition-fast,
+        opacity $transition-fast;
+    }
+  }
+
+  // Burger → X when menu open
+  &--menu-open &__burger-line {
+    &:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    &:nth-child(2) {
+      opacity: 0;
+    }
+    &:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  &__logo-img {
+    height: 45px;
+    width: auto;
+    display: block;
+  }
+
+  // Mobile drawer
+  &__nav {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(78vw, 320px);
+    padding: 5.5rem 2rem 2rem;
+    background-color: $color-bg-card;
+    transform: translateX(100%);
+    transition: transform $transition-base;
+    overflow-y: auto;
+
+    @include desktop {
+      position: static;
+      width: auto;
+      padding: 0;
+      background-color: transparent;
+      transform: none;
+      overflow: visible;
+    }
+  }
+
+  &--menu-open &__nav {
+    transform: translateX(0);
+    box-shadow: -20px 0 40px rgba(0, 0, 0, 0.6);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+
+    @include desktop {
+      flex-direction: row;
+      gap: 2.5rem;
+    }
+  }
+
+  &__link {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: $color-text-secondary;
+
+    @include desktop {
+      font-size: 0.9375rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $color-white;
+    }
+  }
+
+  &__cta {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.8125rem;
+
+    @include tablet {
+      padding: 0.75rem 1.75rem;
+      font-size: 0.875rem;
+    }
+  }
+}
+
+// Prevent scroll when mobile menu open
+body.is-locked {
+  overflow: hidden;
+}
