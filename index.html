@@ -644,6 +644,102 @@
           </ul>
         </div>
       </section>
+      <!-- ===== Contact ===== -->
+      <section class="contact" id="contact">
+        <div class="container">
+          <h2 class="section-title">Contact me</h2>
+          <p class="section-subtitle">Cultivating Connections: Reach Out And Connect With Me</p>
+
+          <form class="contact__form" id="contact-form" novalidate>
+            <div class="contact__grid">
+              <div class="contact__field">
+                <label class="contact__label" for="cf-name">Name</label>
+                <input
+                  class="contact__input"
+                  id="cf-name"
+                  name="name"
+                  type="text"
+                  placeholder="Name"
+                  autocomplete="name"
+                  required
+                />
+                <span class="contact__error" data-error-for="cf-name"></span>
+              </div>
+
+              <div class="contact__field">
+                <label class="contact__label" for="cf-email">Email</label>
+                <input
+                  class="contact__input"
+                  id="cf-email"
+                  name="email"
+                  type="email"
+                  placeholder="Email"
+                  autocomplete="email"
+                  required
+                />
+                <span class="contact__error" data-error-for="cf-email"></span>
+              </div>
+
+              <div class="contact__field">
+                <label class="contact__label" for="cf-phone">Phone Number</label>
+                <input
+                  class="contact__input"
+                  id="cf-phone"
+                  name="phone"
+                  type="tel"
+                  placeholder="Phone Number"
+                  autocomplete="tel"
+                />
+                <span class="contact__error" data-error-for="cf-phone"></span>
+              </div>
+
+              <div class="contact__field">
+                <label class="contact__label" for="cf-service">Service Of Interest</label>
+                <select class="contact__input contact__select" id="cf-service" name="service">
+                  <option value="">Service Of Interest</option>
+                  <option value="website">Website Design</option>
+                  <option value="mobile">App Mobile Design</option>
+                  <option value="desktop">App Desktop</option>
+                  <option value="landing">Landing Page Design</option>
+                  <option value="braiding">Braiding</option>
+                </select>
+                <span class="contact__error" data-error-for="cf-service"></span>
+              </div>
+
+              <div class="contact__field">
+                <label class="contact__label" for="cf-timeline">Timeline</label>
+                <input
+                  class="contact__input"
+                  id="cf-timeline"
+                  name="timeline"
+                  type="text"
+                  placeholder="Timeline"
+                />
+                <span class="contact__error" data-error-for="cf-timeline"></span>
+              </div>
+
+              <div class="contact__field contact__field--full">
+                <label class="contact__label" for="cf-details">Project Details</label>
+                <textarea
+                  class="contact__input contact__textarea"
+                  id="cf-details"
+                  name="details"
+                  rows="3"
+                  placeholder="Project Details..."
+                  required
+                ></textarea>
+                <span class="contact__error" data-error-for="cf-details"></span>
+              </div>
+            </div>
+
+            <div class="contact__actions">
+              <button class="btn btn--outline contact__submit" type="submit">Send</button>
+            </div>
+
+            <p class="contact__status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
     </main>
 
     <script type="module" src="/src/js/main.js"></script>
