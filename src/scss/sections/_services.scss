@@ -1,0 +1,75 @@
+@use '../utils/variables' as *;
+@use '../utils/mixins' as *;
+
+.services {
+  padding: 3rem 0;
+
+  @include desktop {
+    padding: 5rem 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+
+    @include tablet {
+      gap: 1.5rem;
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background-color: $color-bg-card;
+    border-radius: $radius-md;
+    padding: 1.25rem 1rem;
+    transition:
+      background-color $transition-fast,
+      transform $transition-fast;
+
+    &:hover {
+      background-color: $color-bg-card-hover;
+      transform: translateY(-4px);
+    }
+
+    @include tablet {
+      padding: 2rem 1.75rem;
+    }
+  }
+
+  &__icon {
+    @include flex-center;
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-md;
+    background-color: rgba($color-accent, 0.12);
+    color: $color-accent;
+    margin-bottom: 0.25rem;
+  }
+
+  &__card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: $color-accent;
+
+    @include tablet {
+      font-size: 1.25rem;
+    }
+  }
+
+  &__card-text {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: $color-text-secondary;
+
+    @include tablet {
+      font-size: 0.9375rem;
+    }
+  }
+}
