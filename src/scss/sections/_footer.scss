@@ -1,0 +1,130 @@
+@use '../utils/variables' as *;
+@use '../utils/mixins' as *;
+
+.footer {
+  background-color: $color-bg-card;
+  padding: 2.5rem 0 1.5rem;
+  border-top: 1px solid $color-border;
+
+  @include desktop {
+    padding: 3.5rem 0 1.75rem;
+  }
+
+  // --- Top: logo | nav | socials
+  &__top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+
+    @include desktop {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+  }
+
+  &__logo {
+    display: inline-flex;
+    flex-shrink: 0;
+
+    img {
+      height: 50px;
+      width: auto;
+      display: block;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+
+    @include desktop {
+      gap: 2.25rem;
+    }
+  }
+
+  &__link {
+    font-size: 0.9375rem;
+    color: $color-text-secondary;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-white;
+    }
+  }
+
+  &__socials {
+    display: flex;
+    gap: 0.625rem;
+  }
+
+  &__social {
+    @include flex-center;
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-full;
+    border: 1px solid $color-border;
+    color: $color-text-secondary;
+    transition:
+      color $transition-fast,
+      border-color $transition-fast,
+      transform $transition-fast;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-accent;
+      border-color: $color-accent;
+      transform: translateY(-2px);
+    }
+  }
+
+  // --- Contacts
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 1.5rem;
+
+    @include tablet {
+      flex-direction: row;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+  }
+
+  &__contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: $color-text-secondary;
+
+    svg {
+      flex-shrink: 0;
+      color: $color-accent;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: $color-white;
+    }
+  }
+
+  // --- Bottom
+  &__bottom {
+    border-top: 1px solid $color-border;
+    padding-top: 1.25rem;
+    text-align: center;
+  }
+
+  &__copy {
+    font-size: 0.75rem;
+    color: $color-text-muted;
+  }
+}
