@@ -11,7 +11,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -64,4 +64,8 @@ svg {
 button:focus:not(:focus-visible),
 a:focus:not(:focus-visible) {
   outline: none;
+}
+// Отступ для якорных ссылок под высоту шапки
+section[id] {
+  scroll-margin-top: 5rem;
 }

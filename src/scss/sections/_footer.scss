@@ -65,6 +65,7 @@
 
   &__social {
     @include flex-center;
+
     width: 36px;
     height: 36px;
     border-radius: $radius-full;

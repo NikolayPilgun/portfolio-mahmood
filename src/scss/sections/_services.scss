@@ -45,6 +45,7 @@
 
   &__icon {
     @include flex-center;
+
     width: 48px;
     height: 48px;
     border-radius: $radius-md;

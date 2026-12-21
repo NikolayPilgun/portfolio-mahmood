@@ -20,6 +20,7 @@
 
   &__inner {
     @include flex-between;
+
     gap: 1rem;
   }
 
@@ -36,6 +37,7 @@
     @include desktop {
       display: none;
     }
+
     &:focus-visible {
       outline: 2px solid $color-accent;
       outline-offset: 4px;
@@ -62,9 +64,11 @@
     &:nth-child(1) {
       transform: translateY(8px) rotate(45deg);
     }
+
     &:nth-child(2) {
       opacity: 0;
     }
+
     &:nth-child(3) {
       transform: translateY(-8px) rotate(-45deg);
     }

@@ -5,8 +5,8 @@ $color-bg-card-hover: #242424;
 $color-bg-input: #1e1e1e;
 $color-accent: #f26722;
 $color-accent-hover: #ff7a33;
-$color-white: #ffffff;
-$color-text-primary: #ffffff;
+$color-white: #fff;
+$color-text-primary: #fff;
 $color-text-secondary: #9e9e9e;
 $color-text-muted: #6e6e6e;
 $color-border: #2e2e2e;
@@ -15,9 +15,9 @@ $color-border: #2e2e2e;
 $font-family-base:
   'Poppins',
   -apple-system,
-  BlinkMacSystemFont,
+  blinkmacsystemfont,
   'Segoe UI',
-  Roboto,
+  roboto,
   sans-serif;
 $font-size-base: 1rem; // 16px
 

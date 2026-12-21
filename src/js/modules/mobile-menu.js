@@ -9,12 +9,39 @@ export function initMobileMenu() {
   const desktopQuery = window.matchMedia('(min-width: 1200px)');
 
   const isOpen = () => header.classList.contains('header--menu-open');
+  const isDesktop = () => desktopQuery.matches;
+
+  const syncA11y = () => {
+    const hide = !isOpen() && !isDesktop();
+    nav.inert = hide;
+
+    if (hide) {
+      nav.setAttribute('aria-hidden', 'true');
+      links.forEach((link) => link.setAttribute('tabindex', '-1'));
+    } else {
+      nav.removeAttribute('aria-hidden');
+      links.forEach((link) => link.removeAttribute('tabindex'));
+    }
+  };
 
   const openMenu = () => {
+    nav.inert = false;
+    nav.removeAttribute('aria-hidden');
+    links.forEach((link) => link.removeAttribute('tabindex'));
+
     header.classList.add('header--menu-open');
     burger.setAttribute('aria-expanded', 'true');
     document.body.classList.add('is-locked');
-    links[0]?.focus();
+
+    const first = links[0];
+    if (!first) return;
+
+    requestAnimationFrame(() => {
+      first.focus();
+      if (document.activeElement !== first) {
+        setTimeout(() => first.focus(), 0);
+      }
+    });
   };
 
   const closeMenu = ({ returnFocus = false } = {}) => {
@@ -22,6 +49,7 @@ export function initMobileMenu() {
     header.classList.remove('header--menu-open');
     burger.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('is-locked');
+    syncA11y();
     if (returnFocus) burger.focus();
   };
 
@@ -44,38 +72,34 @@ export function initMobileMenu() {
     }
   });
 
-  // --- Focus trap: the loop consists of the burger + the links inside the drawer
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Tab' || !isOpen()) return;
 
-    const focusable = [burger, ...links.filter((el) => el.offsetParent !== null)];
+    const focusable = [burger, ...links];
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
 
-    // Shift+Tab on the first item → wrap to the last item
     if (e.shiftKey && document.activeElement === first) {
       e.preventDefault();
       last.focus();
       return;
     }
 
-    // Tab on the last item → wrap to the burger (first)
     if (!e.shiftKey && document.activeElement === last) {
       e.preventDefault();
       first.focus();
       return;
     }
 
-    // If focus somehow left the trap, put it back
     if (!focusable.includes(document.activeElement)) {
       e.preventDefault();
       first.focus();
     }
   });
 
-  // --- Close the drawer when the viewport becomes desktop
   const handleViewportChange = (e) => {
     if (e.matches) closeMenu();
+    syncA11y();
   };
 
   if (desktopQuery.addEventListener) {
@@ -83,4 +107,6 @@ export function initMobileMenu() {
   } else {
     desktopQuery.addListener(handleViewportChange);
   }
+
+  syncA11y();
 }
